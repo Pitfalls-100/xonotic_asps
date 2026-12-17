@@ -47,7 +47,9 @@ public class XonoticMITMServer {
             /*
             * The following sequence of conditional control-flow statements
             * are simply a (very) rudimentary implementation (or rather
-            * emulation) of Xonotic's UDP based commands based on ???
+            * emulation) of Xonotic's UDP based commands based on kphillisjr's
+            * documentation at...
+            * https://github.com/kphillisjr/dpmaster/blob/master/doc/techinfo.txt
             */
 
             if (payload.startsWith("getchallenge")) {
@@ -79,7 +81,7 @@ public class XonoticMITMServer {
     // to the Caching Proxy Server and client
     private void sendString(DatagramSocket socket, String s,
                             SocketAddress addr) throws IOException {
-        byte[] data = s.getBytes(StandardCharsets.US_ASCII);
+        byte[] data = s.getBytes(StandardCharsets.ISO_8859_1);
         DatagramPacket dataOut = new DatagramPacket(data, data.length, addr);
         socket.send(dataOut);
     }
